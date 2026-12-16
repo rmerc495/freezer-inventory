@@ -8,6 +8,11 @@ project_id = "freezer_inventory"
 # Authentication is performed inside the function with x-worker-secret.
 verify_jwt = false
 
+[functions.freezer-mcp]
+# Callers authenticate with their own connection token or Supabase session.
+# The platform JWT check would reject those tokens before the function runs.
+verify_jwt = false
+
 [api]
 enabled = true
 # Port to use for the API URL.
