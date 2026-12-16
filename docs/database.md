@@ -115,6 +115,10 @@ See [spelling behavior, safeguards, token usage and verification](enrichment.md#
 
 Automatic spelling deployment verification passed the production build, 25 unit tests, 36 browser tests, all nine rollback-only SQL suites, five small live OpenAI checks, and the deployed worker's authentication check. The mobile correction notice was visually reviewed. The production bundle contains neither server credential. Database security advisors have no error-level findings; the three new authenticated save/restore/dismiss RPCs follow the same intentional SECURITY DEFINER authorization boundary as the existing inventory endpoints.
 
+## Remote MCP connections
+
+`private.mcp_connections` stores one row per Grok Bot connection token. The token itself is only a hash. The refresh token and access token are ciphertext produced by the `freezer-mcp` Edge Function; the database cannot read them. Browser roles have no privileges on that table or on the sign-in and idempotency helpers. Those helpers are granted to `service_role` only, and they do not write inventory. Inventory changes from the MCP still call `submit_inventory_item`, `bulk_add_inventory`, `change_inventory`, `move_inventory`, and `undo_inventory` with the signed-in user's session, so duplicate combining, history, zero-quantity retention, and actor-only Undo stay the same as the phone. See [MCP setup](mcp.md).
+
 ## Deployment and verification
 
 ```powershell

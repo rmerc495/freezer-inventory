@@ -55,6 +55,7 @@ The following features are intentionally excluded from this development plan:
 - Database: dedicated Supabase project, **Freezer Inventory**
 - Supabase project reference: `olgldvjabjhxkbnfpcwh`
 - Region: `us-east-2`
+- Remote MCP for Grok Bot: Supabase Edge Function `freezer-mcp` on that project. Each household member signs in as themselves. See [MCP setup](docs/mcp.md).
 
 The database and interface support email/password authentication, Remember me, password reset, household setup, textable invitation links, multiple freezers, single/bulk item entry, previously used suggestions, Name/Recently Changed sorting, atomic plus/minus quantity controls, duplicate combining, and Undo. Phase three adds background AI tags/synonyms, cached results, bounded retries, and typo-tolerant search. Zero-quantity items stay in the database and disappear from the active list. Cloudflare deployment is pending. See [database architecture](docs/database.md), [authentication setup](docs/authentication.md), and [enrichment setup and costs](docs/enrichment.md).
 
